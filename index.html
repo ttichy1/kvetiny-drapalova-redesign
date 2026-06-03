@@ -6,6 +6,7 @@
     <title>Květiny Drápalová Lenka | Návrh redesignu</title>
     <meta name="description" content="Návrh modernější webové stránky pro Květiny Drápalová Lenka v Brně.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23315f47'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%23f4d9cf'/%3E%3Cpath d='M32 29c-9 0-16 7-16 17h32c0-10-7-17-16-17Z' fill='%23fbf7ef'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://lh3.googleusercontent.com">
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -319,6 +320,62 @@
         font-size: 1.4rem;
       }
 
+      .gallery {
+        background: #fffaf2;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr 0.85fr;
+        grid-auto-rows: 230px;
+        gap: 10px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: var(--petal);
+      }
+
+      .gallery-item.featured {
+        grid-row: span 2;
+      }
+
+      .gallery-item.tall {
+        grid-row: span 2;
+      }
+
+      .gallery-item img {
+        transition: transform 420ms ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.035);
+      }
+
+      .gallery-note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .rating-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--leaf-soft);
+        color: var(--leaf);
+        font-weight: 760;
+      }
+
       .season {
         background: var(--leaf);
         color: #fffaf2;
@@ -486,8 +543,18 @@
         }
 
         .services,
-        .season-list {
+        .season-list,
+        .gallery-grid {
           grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-auto-rows: 260px;
+        }
+
+        .gallery-item.featured,
+        .gallery-item.tall {
+          grid-row: span 1;
         }
       }
 
@@ -544,13 +611,14 @@
       <nav class="shell nav" aria-label="Hlavní navigace">
         <a class="brand" href="#">
           <strong>Květiny Drápalová</strong>
-          <span>Antonínská 2, Brno</span>
+          <span>Antonínská 554/7, Brno</span>
         </a>
         <div class="navlinks">
           <a href="#sluzby">Služby</a>
+          <a href="#galerie">Galerie</a>
           <a href="#svatby">Svatby</a>
           <a href="#kontakt">Kontakt</a>
-          <a class="button" href="tel:+420545212985">Zavolat</a>
+          <a class="button" href="tel:+420549213639">Zavolat</a>
         </div>
       </nav>
     </header>
@@ -562,7 +630,7 @@
           <h1 id="hero-title">Květiny pro každý den</h1>
           <p class="lead">Čerstvé kytice, smuteční vazby, svatební květiny a drobné pozornosti připravené osobně v květinářství na Antonínské.</p>
           <div class="hero-actions">
-            <a class="button" href="tel:+420545212985">Zavolat do květinářství</a>
+            <a class="button" href="tel:+420549213639">Zavolat do květinářství</a>
             <a class="button secondary" href="#kontakt">Najít prodejnu</a>
           </div>
           <div class="hero-facts" aria-label="Rychlé informace">
@@ -572,28 +640,76 @@
             </div>
             <div class="fact">
               <small>Telefon</small>
-              <strong>545 212 985</strong>
+              <strong>549 213 639</strong>
             </div>
             <div class="fact">
               <small>Adresa</small>
-              <strong>Antonínská 2</strong>
+              <strong>Antonínská 554/7</strong>
             </div>
           </div>
         </div>
 
         <div class="hero-media" aria-label="Fotografie květin">
           <div class="photo-main">
-            <img src="https://images.unsplash.com/photo-1709656541505-36bc9c102434?auto=format&fit=crop&w=1200&q=82" alt="Kytice čerstvých květin v rukou">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG_ALOHQQvv2MfAFLo7qi7A7Gge1R_jX0KqmQxg6_O_yTrRGD-7sJ3yZlskAOioczdeIJcpzJHS3OaWOjHyBX71YRHng4y3tuPTcjdGgCDaZyfHfYL0azfd6uqBLrAE4TbrIf1KJA=s775-k-no" alt="Květiny Drápalová Lenka - ukázka květin z veřejného Google profilu">
           </div>
           <div class="photo-small">
-            <img src="https://images.unsplash.com/photo-1709240293931-0d84ebacf947?auto=format&fit=crop&w=620&q=82" alt="Detail květinové vazby">
+            <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF5oqQu5nB0CNeCf8VQ9LR9X8heMckV6A4MLX1fvFVGkoXSLBiv14cJMYhYApvPIud8ec6CzfMlXjR2R17ayKxeWncARao2rZQOXbMK1ClNeXGWV_k-WeJcKUJNS2vl4nDF-j0=s870-k-no" alt="Detail prodejny a květin">
           </div>
           <aside class="hours-card" aria-label="Otevírací doba">
             <h2>Otevírací doba</h2>
             <div class="hours-row"><span>Po-Pá</span><strong>8:00-18:00</strong></div>
-            <div class="hours-row"><span>Sobota</span><strong>8:00-12:00</strong></div>
+            <div class="hours-row"><span>Sobota</span><strong>9:00-14:00</strong></div>
             <div class="hours-row"><span>Neděle</span><strong>Zavřeno</strong></div>
           </aside>
+        </div>
+      </section>
+
+      <section class="gallery" id="galerie">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Galerie z reálného profilu</h2>
+            <p>Fotky z veřejného Google profilu ukazují, že obchod už má materiál, který může nový web okamžitě zvednout: výlohu, interiér, vazby i sezonní aranžmá.</p>
+          </div>
+          <div class="gallery-grid" aria-label="Galerie veřejných fotek květinářství">
+            <figure class="gallery-item featured">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG_ALOHQQvv2MfAFLo7qi7A7Gge1R_jX0KqmQxg6_O_yTrRGD-7sJ3yZlskAOioczdeIJcpzJHS3OaWOjHyBX71YRHng4y3tuPTcjdGgCDaZyfHfYL0azfd6uqBLrAE4TbrIf1KJA=s775-k-no" alt="Květiny a výloha prodejny">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFGcmLAHqfp67HuZIyUhO99vD35W_uUAgyZjwRIkTOgMqUSRS2Mq3Tu4Sg7_TQY3gr4KDe7rtXmr8l4D3N0PVZl-8fd8jrot3zvQR-dZnh-fWKtoixZ-kVPzD0NZQ9o_kGaP6VS=s812-k-no" alt="Květiny v prodejně">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF5oqQu5nB0CNeCf8VQ9LR9X8heMckV6A4MLX1fvFVGkoXSLBiv14cJMYhYApvPIud8ec6CzfMlXjR2R17ayKxeWncARao2rZQOXbMK1ClNeXGWV_k-WeJcKUJNS2vl4nDF-j0=s870-k-no" alt="Detail květinové nabídky">
+            </figure>
+            <figure class="gallery-item tall">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG9HDpQ0fhke0UlEzNejI2r_-Szj_x_HQGRMm5xU67hiOy5XKIXCPD_dBYm9fuWBwA3o9SkHndtNqzM6CWYX5B0TCPZlpO6WXGqdQJ3ijiEUPQrvlFJZfzGeOVQ1L5GwdW4Ki-g=s1354-k-no" alt="Vysoké aranžmá a květiny">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHScjuSK2iSf8Z_CJs7hS5cvRKnJe8sngaesByBBw8Punu5olzwfrNwiKVC5PDU7YufbNSWwW3bvreMABgKOFfHMybm92VUyrtJJA9CcRE6ulRbuPLBDlVAm2HCd95dTiMgCFP7uQbcE1Y=s1354-k-no" alt="Ukázka vazby z recenzí">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHNrF7JwZkl_QsOZWn4eDzHdJ9wY2ANxQO8D6A9IPiRoejeWBePn47SfMXImYJB8FAGSwWZTIVzEY5nXfYEQshY2IjBDSzEWE4JvmhLbKylzy0tZ4o8ASEP87tWHy9Q_5Rp8tXdeQ7AG-Y=s1016-k-no" alt="Detail květin a doplňků">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTD3hBbL_JcouoONlLgnv7zcziPvMzPU7IfIydb82N2ijOn785PEyhIwHTKX_cX8ofi4rNLvyxeWt6o_JaxsdMMy8eqgOwjedpj6xOE5iWRQmSnjDL3kDmIHa0LqctyktRQholDiEtUI7O=s818-k-no" alt="Květiny a dekorace">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHlkUe8nqiRjR-OxoZsNaVRSEKvaiUn9tir3gtNKWwBilg-2Lvcen514kXwow6_Wh3MSJLcS6plvWcOUYTODZSwLu9-Il-YefsYFArqAw0lbFLPvqJtQy53bIKqA3ILuj0cFw4tOw=s903-k-no" alt="Květinová vazba">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAELwhdzgQailC_enKct1MRSY8v4tbh5BfWPca8UQqbEvAh8FJTPNaLOfcmZDcSYMsUIpXhTXLh_dcviHnlf65QIatzmqxjavuIRr8Szv_P0MlEo75VSX2NnfgS5idvE92Uxzh0Cgg=s812-k-no" alt="Sezonní květiny">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAErcOwXmMqZfFWeg0M3-xCmHaRkH9Fe4IUhNelvqLrWq5ZMhadY6jEDqxEd39S2jLFA0t20jsUrrYXqbIQFO44p9QJSYQzpJmvSN6Y4w1-GvixR0VVdehpj6HJHeKgE9FQARHLa=s775-k-no" alt="Květinové aranžmá">
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHzOcFLkVMOPMdiJCuYBkEmL6Zq7QKniTrYVvIJbGFIxDXxDrm-xfSrQexpBB3TjsPkpf0zErGqsx6qWMeKUIwrNujHEJarhJHwxtPCf4DNVl_RfpX9E53k2WNRm3OAV52F9_XE=w406-h542-k-no" alt="Detail aranžmá v prodejně">
+            </figure>
+          </div>
+          <div class="gallery-note">
+            <span>Ukázka pracuje s veřejně dostupnými fotkami Google profilu. Pro ostrý web je vhodné použít vlastní odsouhlasené fotografie.</span>
+            <span class="rating-pill">Google: 4,8 / 5 podle 56 recenzí</span>
+          </div>
         </div>
       </section>
 
@@ -677,14 +793,14 @@
             <span class="eyebrow">Kontakt</span>
             <h2>Zastavte se na Antonínské</h2>
             <div class="contact-lines">
-              <p><strong>Květiny Drápalová Lenka</strong><br><span>Antonínská 2, 602 00 Brno</span></p>
-              <p><strong>Telefon</strong><a href="tel:+420545212985">+420 545 212 985</a></p>
-              <p><strong>E-mail</strong><a href="mailto:kvetiny.drapalova@volny.cz">kvetiny.drapalova@volny.cz</a></p>
-              <p><strong>IČO</strong><span>12173578</span></p>
+              <p><strong>Květiny Drápalová Lenka</strong><br><span>Antonínská 554/7, 602 00 Brno-střed</span></p>
+              <p><strong>Telefon</strong><a href="tel:+420549213639">+420 549 213 639</a></p>
+              <p><strong>E-mail</strong><a href="mailto:lenadrapalova@seznam.cz">lenadrapalova@seznam.cz</a></p>
+              <p><strong>IČO</strong><span>62118234</span></p>
             </div>
             <div class="hero-actions">
-              <a class="button" href="tel:+420545212985">Zavolat</a>
-              <a class="button secondary" href="mailto:kvetiny.drapalova@volny.cz">Napsat e-mail</a>
+              <a class="button" href="tel:+420549213639">Zavolat</a>
+              <a class="button secondary" href="mailto:lenadrapalova@seznam.cz">Napsat e-mail</a>
             </div>
           </div>
           <div class="map-card">
@@ -693,7 +809,7 @@
               title="Mapa prodejny Květiny Drápalová"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Anton%C3%ADnsk%C3%A1%202%2C%20602%2000%20Brno&output=embed"></iframe>
+              src="https://www.google.com/maps?q=Anton%C3%ADnsk%C3%A1%20554%2F7%2C%20602%2000%20Brno&output=embed"></iframe>
           </div>
         </div>
       </section>
