@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Květiny Drápalová Lenka | Návrh redesignu</title>
+    <meta name="description" content="Návrh modernější webové stránky pro Květiny Drápalová Lenka v Brně.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23315f47'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%23f4d9cf'/%3E%3Cpath d='M32 29c-9 0-16 7-16 17h32c0-10-7-17-16-17Z' fill='%23fbf7ef'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;520;650;760&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --ink: #2a211d;
+        --muted: #6d5b52;
+        --paper: #fbf7ef;
+        --petal: #f4d9cf;
+        --rose: #b65b63;
+        --leaf: #315f47;
+        --leaf-soft: #dfeadc;
+        --clay: #c69a78;
+        --line: rgba(42, 33, 29, 0.14);
+        --shadow: 0 22px 60px rgba(63, 40, 29, 0.14);
+        --radius: 8px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 8% 12%, rgba(244, 217, 207, 0.8), transparent 28rem),
+          linear-gradient(180deg, var(--paper), #f7efe5 48%, #fbf7ef);
+        font-family: Manrope, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      a { color: inherit; }
+
+      .shell {
+        width: min(1160px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(42, 33, 29, 0.1);
+        background: rgba(251, 247, 239, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: grid;
+        gap: 1px;
+        text-decoration: none;
+      }
+
+      .brand strong {
+        font-family: Fraunces, serif;
+        font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+        letter-spacing: 0;
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2vw, 28px);
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      .navlinks a {
+        text-decoration: none;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        background: var(--leaf);
+        color: #fffaf2;
+        font-weight: 760;
+        text-decoration: none;
+        transition: transform 180ms ease, background 180ms ease;
+        white-space: nowrap;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        background: #244936;
+      }
+
+      .button.secondary {
+        background: transparent;
+        border-color: rgba(49, 95, 71, 0.28);
+        color: var(--leaf);
+      }
+
+      .button.secondary:hover {
+        background: rgba(49, 95, 71, 0.08);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        min-height: calc(100svh - 72px);
+        padding: clamp(34px, 6vw, 76px) 0 clamp(44px, 8vw, 90px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--leaf);
+        font-size: 0.86rem;
+        font-weight: 760;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: var(--leaf);
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+        font-family: Fraunces, serif;
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 10ch;
+        margin-top: 18px;
+        font-size: clamp(4rem, 9vw, 8.9rem);
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.08rem, 1.7vw, 1.35rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .hero-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 42px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+
+      .fact {
+        display: grid;
+        gap: 3px;
+      }
+
+      .fact small {
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .fact strong {
+        font-size: 0.98rem;
+      }
+
+      .hero-media {
+        position: relative;
+        min-height: 620px;
+      }
+
+      .photo-main {
+        position: absolute;
+        inset: 0 0 70px 86px;
+        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .photo-small {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: min(48%, 300px);
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border: 10px solid var(--paper);
+        border-radius: var(--radius);
+        box-shadow: 0 18px 42px rgba(42, 33, 29, 0.16);
+      }
+
+      .hours-card {
+        position: absolute;
+        right: 22px;
+        bottom: 18px;
+        width: min(300px, 60%);
+        padding: 20px;
+        border-radius: var(--radius);
+        background: #fffaf2;
+        box-shadow: 0 18px 42px rgba(42, 33, 29, 0.18);
+      }
+
+      .hours-card h2 {
+        margin-bottom: 12px;
+        font-size: 1.35rem;
+      }
+
+      .hours-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(42, 33, 29, 0.08);
+        font-size: 0.9rem;
+      }
+
+      .hours-row:last-child { border-bottom: 0; }
+
+      section {
+        padding: clamp(50px, 8vw, 100px) 0;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(260px, 0.42fr);
+        gap: 24px;
+        align-items: end;
+        margin-bottom: clamp(28px, 5vw, 52px);
+      }
+
+      .section-head h2 {
+        font-size: clamp(2.4rem, 5.5vw, 5.6rem);
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .service {
+        min-height: 280px;
+        padding: clamp(22px, 3vw, 34px);
+        background: #fffaf2;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .service h3 {
+        max-width: 8ch;
+        font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+      }
+
+      .service p {
+        margin: 24px 0 0;
+        color: var(--muted);
+      }
+
+      .service .mark {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fffaf2;
+        background: var(--rose);
+        font-family: Fraunces, serif;
+        font-size: 1.4rem;
+      }
+
+      .season {
+        background: var(--leaf);
+        color: #fffaf2;
+      }
+
+      .season-grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.74fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+
+      .season h2 {
+        font-size: clamp(2.7rem, 6vw, 6rem);
+      }
+
+      .season p {
+        color: rgba(255, 250, 242, 0.78);
+        margin: 22px 0 0;
+        font-size: 1.08rem;
+      }
+
+      .season-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .season-item {
+        min-height: 170px;
+        padding: 22px;
+        border: 1px solid rgba(255, 250, 242, 0.18);
+        border-radius: var(--radius);
+        background: rgba(255, 250, 242, 0.06);
+      }
+
+      .season-item strong {
+        display: block;
+        margin-bottom: 10px;
+        font-family: Fraunces, serif;
+        font-size: 1.5rem;
+      }
+
+      .season-item span {
+        color: rgba(255, 250, 242, 0.74);
+      }
+
+      .weddings {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.58fr);
+        gap: clamp(28px, 5vw, 68px);
+        align-items: stretch;
+      }
+
+      .wedding-photo {
+        min-height: 520px;
+        overflow: hidden;
+        border-radius: var(--radius);
+      }
+
+      .wedding-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .wedding-copy h2 {
+        font-size: clamp(2.5rem, 5vw, 5rem);
+      }
+
+      .wedding-copy p {
+        color: var(--muted);
+        margin: 22px 0 0;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+        margin: 28px 0 0;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 14px;
+        align-items: start;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .step b {
+        color: var(--rose);
+      }
+
+      .contact {
+        padding-bottom: 0;
+      }
+
+      .contact-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1.15fr);
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+
+      .contact-card,
+      .map-card {
+        background: #fffaf2;
+        padding: clamp(24px, 4vw, 46px);
+      }
+
+      .contact-card h2 {
+        font-size: clamp(2.5rem, 5vw, 4.7rem);
+      }
+
+      .contact-lines {
+        display: grid;
+        gap: 16px;
+        margin: 28px 0 0;
+      }
+
+      .contact-lines a,
+      .contact-lines span {
+        display: block;
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .map-embed {
+        width: 100%;
+        min-height: 420px;
+        border: 0;
+        border-radius: var(--radius);
+        filter: saturate(0.92) contrast(0.94);
+      }
+
+      footer {
+        padding: 32px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 880px) {
+        .navlinks a:not(.button) { display: none; }
+
+        .hero,
+        .section-head,
+        .season-grid,
+        .weddings,
+        .contact-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-media {
+          min-height: 520px;
+        }
+
+        .photo-main {
+          inset: 0 0 90px 42px;
+        }
+
+        .services,
+        .season-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .shell {
+          width: min(100% - 22px, 1160px);
+        }
+
+        .topbar {
+          position: static;
+        }
+
+        .nav {
+          min-height: 64px;
+        }
+
+        .navlinks .button {
+          min-height: 40px;
+          padding: 0 12px;
+          font-size: 0.86rem;
+        }
+
+        h1 {
+          font-size: clamp(3.1rem, 18vw, 4.4rem);
+        }
+
+        .hero-facts {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-media {
+          min-height: 455px;
+        }
+
+        .photo-main {
+          inset: 0 0 112px 0;
+        }
+
+        .photo-small {
+          width: 42%;
+          border-width: 7px;
+        }
+
+        .hours-card {
+          right: 0;
+          width: 72%;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="shell nav" aria-label="Hlavní navigace">
+        <a class="brand" href="#">
+          <strong>Květiny Drápalová</strong>
+          <span>Antonínská 2, Brno</span>
+        </a>
+        <div class="navlinks">
+          <a href="#sluzby">Služby</a>
+          <a href="#svatby">Svatby</a>
+          <a href="#kontakt">Kontakt</a>
+          <a class="button" href="tel:+420545212985">Zavolat</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow">Květinářství v centru Brna</span>
+          <h1 id="hero-title">Květiny pro každý den</h1>
+          <p class="lead">Čerstvé kytice, smuteční vazby, svatební květiny a drobné pozornosti připravené osobně v květinářství na Antonínské.</p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+420545212985">Zavolat do květinářství</a>
+            <a class="button secondary" href="#kontakt">Najít prodejnu</a>
+          </div>
+          <div class="hero-facts" aria-label="Rychlé informace">
+            <div class="fact">
+              <small>Dnes</small>
+              <strong>8:00-18:00</strong>
+            </div>
+            <div class="fact">
+              <small>Telefon</small>
+              <strong>545 212 985</strong>
+            </div>
+            <div class="fact">
+              <small>Adresa</small>
+              <strong>Antonínská 2</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Fotografie květin">
+          <div class="photo-main">
+            <img src="https://images.unsplash.com/photo-1709656541505-36bc9c102434?auto=format&fit=crop&w=1200&q=82" alt="Kytice čerstvých květin v rukou">
+          </div>
+          <div class="photo-small">
+            <img src="https://images.unsplash.com/photo-1709240293931-0d84ebacf947?auto=format&fit=crop&w=620&q=82" alt="Detail květinové vazby">
+          </div>
+          <aside class="hours-card" aria-label="Otevírací doba">
+            <h2>Otevírací doba</h2>
+            <div class="hours-row"><span>Po-Pá</span><strong>8:00-18:00</strong></div>
+            <div class="hours-row"><span>Sobota</span><strong>8:00-12:00</strong></div>
+            <div class="hours-row"><span>Neděle</span><strong>Zavřeno</strong></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="shell" id="sluzby">
+        <div class="section-head">
+          <h2>Co si lidé nejčastěji odnáší</h2>
+          <p>Stránka by měla zákazníka rychle ujistit, že tady vyřeší běžný nákup i citlivější příležitosti bez zdlouhavého vysvětlování.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <span class="mark">1</span>
+            <div>
+              <h3>Dárkové kytice</h3>
+              <p>Kytice k narozeninám, poděkování, návštěvě nebo jen tak. Rychle připravené podle sezony a rozpočtu.</p>
+            </div>
+          </article>
+          <article class="service">
+            <span class="mark">2</span>
+            <div>
+              <h3>Smuteční vazby</h3>
+              <p>Věnce, smuteční kytice a decentní vazby pro rozloučení. Tón komunikace tu musí být klidný a věcný.</p>
+            </div>
+          </article>
+          <article class="service">
+            <span class="mark">3</span>
+            <div>
+              <h3>Pokojové květiny</h3>
+              <p>Rostliny do bytu, doplňky a jednoduché poradenství, aby si zákazník vybral květinu, která u něj vydrží.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="season">
+        <div class="shell season-grid">
+          <div>
+            <span class="eyebrow">Sezonní nabídka</span>
+            <h2>Web může pracovat s tím, co je právě čerstvé.</h2>
+            <p>Místo statického katalogového zápisu navrhni část, kterou lze měnit podle období: jaro, Dušičky, Valentýn, svátky, promoce nebo Vánoce.</p>
+          </div>
+          <div class="season-list">
+            <div class="season-item">
+              <strong>Jarní kytice</strong>
+              <span>Tulipány, pryskyřníky, větvičky a světlé vazby pro první teplé dny.</span>
+            </div>
+            <div class="season-item">
+              <strong>Na objednávku</strong>
+              <span>Telefonická domluva pro větší vazby, firemní odběry nebo konkrétní barevnost.</span>
+            </div>
+            <div class="season-item">
+              <strong>Smuteční vazba</strong>
+              <span>Rychlá orientace, co lze připravit a kdy se ozvat kvůli termínu.</span>
+            </div>
+            <div class="season-item">
+              <strong>Drobnosti</strong>
+              <span>Přání, keramika, dekorace a malé dárky, které zvýší hodnotu jedné návštěvy.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell weddings" id="svatby">
+        <div class="wedding-photo">
+          <img src="https://images.unsplash.com/photo-1672288348621-1f709d0e33df?auto=format&fit=crop&w=1300&q=82" alt="Svatební kytice">
+        </div>
+        <div class="wedding-copy">
+          <span class="eyebrow">Svatby a oslavy</span>
+          <h2>Hezká část pro zakázky s vyšší hodnotou.</h2>
+          <p>U svatebních květin nejde jen o cenu. Web má ukázat cit, proces a možnost osobní domluvy.</p>
+          <div class="steps">
+            <div class="step"><b>01</b><span>Krátký telefonát nebo e-mail s termínem a představou.</span></div>
+            <div class="step"><b>02</b><span>Dohoda na barevnosti, stylu a rozsahu výzdoby.</span></div>
+            <div class="step"><b>03</b><span>Příprava kytice, korsáže, vývazků nebo menší výzdoby.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell contact" id="kontakt">
+        <div class="contact-panel">
+          <div class="contact-card">
+            <span class="eyebrow">Kontakt</span>
+            <h2>Zastavte se na Antonínské</h2>
+            <div class="contact-lines">
+              <p><strong>Květiny Drápalová Lenka</strong><br><span>Antonínská 2, 602 00 Brno</span></p>
+              <p><strong>Telefon</strong><a href="tel:+420545212985">+420 545 212 985</a></p>
+              <p><strong>E-mail</strong><a href="mailto:kvetiny.drapalova@volny.cz">kvetiny.drapalova@volny.cz</a></p>
+              <p><strong>IČO</strong><span>12173578</span></p>
+            </div>
+            <div class="hero-actions">
+              <a class="button" href="tel:+420545212985">Zavolat</a>
+              <a class="button secondary" href="mailto:kvetiny.drapalova@volny.cz">Napsat e-mail</a>
+            </div>
+          </div>
+          <div class="map-card">
+            <iframe
+              class="map-embed"
+              title="Mapa prodejny Květiny Drápalová"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Anton%C3%ADnsk%C3%A1%202%2C%20602%2000%20Brno&output=embed"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      Návrh redesignu pro prezentaci. Texty a fotografie jsou připravené jako realistický směr, před nasazením by se nahradily skutečnými fotografiemi provozovny.
+    </footer>
+  </body>
+</html>
